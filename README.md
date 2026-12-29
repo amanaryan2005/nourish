@@ -69,6 +69,12 @@ The current target reference bucket intentionally does not adjust for age bracke
 
 User profile and diary requests are scoped by Supabase RLS. Custom foods are private to their creator. Shared Open Food Facts cache records are not personal account data and are not deleted with an account.
 
+## Native Android and iOS app
+
+A separate Expo Router app lives in `mobile/`, while the existing web app remains at the project root. It includes native Today, Nutrients, Search, and Profile tabs, Supabase email/password sign-in with SecureStore-backed sessions, Expo Camera barcode scanning, and a SQLite food/diary cache with queued offline diary inserts. The mobile app reuses `src/lib/nutrients.ts` and `src/lib/nutrition.ts` so nutrient keys and calculations stay consistent across web and native.
+
+See [`mobile/README.md`](mobile/README.md) for mobile-specific setup and behavior. This repository contains the Expo application source and configuration; store submissions and generated Android/iOS binaries are not included.
+
 ## Current scope notes
 
-The app includes the core logging, target, and search experiences. Native per-tab history and transitions, full installable store packaging, recent/frequent food shortcuts, search pagination, account deletion, and custom-food editing are not currently included.
+The web and native apps include the core logging, target, and search experiences. Native per-tab history stacks and transitions, recent/frequent food shortcuts, search pagination, account deletion, and custom-food editing are not currently included.
